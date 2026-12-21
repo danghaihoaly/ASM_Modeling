@@ -1,0 +1,28 @@
+# ASM3 kinetic and stoichiometric parameters used by advanced-wwtp-simulator.py.
+# Values at 20 degC. Changing a value here changes every simulation and the
+# characterization tests (tests/golden/*.json) will fail on purpose.
+
+[asm3]
+mu_H = 2.0      # max growth rate of heterotrophs (1/d)
+q_fe = 3.0      # max storage rate of S_S as X_STO (1/d)
+b_H = 0.2       # endogenous respiration rate of heterotrophs (1/d)
+K_O2 = 0.2      # O2 half-saturation, heterotrophs (g O2/m3)
+K_NO3 = 0.5     # NO3 half-saturation, heterotrophs (g N/m3)
+K_S = 2.0       # S_S half-saturation for storage (g COD/m3)
+K_STO = 1.0     # X_STO/X_H half-saturation for growth (-)
+K_ALK = 0.1     # alkalinity half-saturation, heterotrophs (mol/m3)
+K_NH4_H = 0.01  # NH4 half-saturation, heterotrophs (g N/m3)
+mu_A = 1.0      # max growth rate of autotrophs (1/d)
+b_A = 0.15      # endogenous respiration rate of autotrophs (1/d)
+K_NH4_A = 1.0   # NH4 half-saturation, autotrophs (g N/m3)
+K_O2_A = 0.5    # O2 half-saturation, autotrophs (g O2/m3)
+K_ALK_A = 0.5   # alkalinity half-saturation, autotrophs (mol/m3)
+Y_H = 0.63      # heterotroph yield on X_STO (g COD/g COD)
+Y_STO = 0.85    # storage yield (g COD/g COD)
+Y_A = 0.24      # autotroph yield (g COD/g N)
+f_XI = 0.1      # inert fraction of decayed biomass (-)
+i_NBM = 0.07    # N content of biomass (g N/g COD)
+i_NXI = 0.02    # N content of X_I (g N/g COD)
+k_h = 3.0       # hydrolysis rate (1/d)
+K_X = 1.0       # X_S/X_H half-saturation for hydrolysis (-)
+eta_NO3 = 0.6   # anoxic reduction factor (-)
