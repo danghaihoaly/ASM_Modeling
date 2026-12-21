@@ -3,3 +3,4 @@ __pycache__/
 wwtp_results_*.png
 wwtp_data_*.csv
 wwtp_config_*.json
+.claude/hooks/hook.log

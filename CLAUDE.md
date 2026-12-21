@@ -21,7 +21,7 @@ Run from the repo root.
 | All tests | `pytest` |
 | Characterization tests only | `pytest tests/test_characterization.py` |
 | Regenerate golden files (only for an intended model change) | `UPDATE_GOLDEN=1 pytest tests/test_characterization.py`, then read the diff of `tests/golden/*.json` |
-| Lint (CI gate) | `flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics` |
+| Lint (CI gate) | `flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics` or `ruff check .` |
 
 ## Files
 
@@ -36,6 +36,14 @@ Run from the repo root.
 - Work on a branch (`claude/<topic>`), never on `main`. Open a PR; CI must be green.
 - Read the diff before accepting it. Before merging, leave at least one review comment on GitHub (a question, a requested change, or the tests you ran). PRs over 300 lines are not merged in the session that created them.
 - Do not commit simulator output (`wwtp_results_*.png`, `wwtp_data_*.csv`, `wwtp_config_*.json`).
+
+## Claude Code automation
+
+- `/run-sim [scenario]`: runs `scripts/run_sim.py` and summarizes the effluent (`.claude/commands/run-sim.md`).
+- `sim-reviewer` subagent: read-only review of units, mass balance and edge cases (`.claude/agents/sim-reviewer.md`).
+- PostToolUse hook: after every Edit/Write of a `.py`, `.toml` or `.json` file, runs `ruff check .` and `pytest -q -x`;
+  exits 2 on failure so Claude must fix it. Runs are logged to `.claude/hooks/hook.log` (not committed).
+- Lint rules live in `ruff.toml` (same set as the CI flake8 gate).
 
 ## Domain notes
 
