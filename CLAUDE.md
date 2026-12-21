@@ -17,6 +17,7 @@ Run from the repo root.
 |---|---|
 | Install | `conda env update --file environment.yml --name base` (CI) or `pip install numpy scipy matplotlib pytest flake8` |
 | Interactive simulator | `python advanced-wwtp-simulator.py` (menu; 7 → preset, 4 → run) |
+| Standard scenarios, no menu | `python scripts/run_sim.py [normal\|shock\|low_temp\|all] [--json]` |
 | All tests | `pytest` |
 | Characterization tests only | `pytest tests/test_characterization.py` |
 | Regenerate golden files (only for an intended model change) | `UPDATE_GOLDEN=1 pytest tests/test_characterization.py`, then read the diff of `tests/golden/*.json` |
