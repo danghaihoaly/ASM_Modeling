@@ -15,7 +15,7 @@ Run from the repo root.
 
 | Task | Command |
 |---|---|
-| Install | `conda env update --file environment.yml --name base` (CI) or `pip install numpy scipy matplotlib pytest flake8` |
+| Install | `pip install -r requirements.txt` (same as CI) |
 | Interactive simulator | `python advanced-wwtp-simulator.py` (menu; 7 → preset, 4 → run) |
 | All tests | `pytest` |
 | Characterization tests only | `pytest tests/test_characterization.py` |
