@@ -14,40 +14,64 @@ Features:
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy.integrate import odeint
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, fields
 import json
 import sys
 import os
+import tomllib
+from pathlib import Path
 from datetime import datetime
 import threading
 import time
 
+PARAMS_FILE = Path(__file__).resolve().parent / "config" / "asm3_parameters.toml"
+
+
+def load_parameter_values(path=PARAMS_FILE):
+    """Read the [asm3] table of a parameter file into a dict of floats."""
+    with open(path, "rb") as f:
+        table = tomllib.load(f)["asm3"]
+    return {key: float(value) for key, value in table.items()}
+
+
+_DEFAULTS = load_parameter_values()
+
+
 @dataclass
 class ASM3Parameters:
-    """ASM3 kinetic and stoichiometric parameters"""
-    mu_H: float = 2.0
-    q_fe: float = 3.0
-    b_H: float = 0.2
-    K_O2: float = 0.2
-    K_NO3: float = 0.5
-    K_S: float = 2.0
-    K_STO: float = 1.0
-    K_ALK: float = 0.1
-    K_NH4_H: float = 0.01
-    mu_A: float = 1.0
-    b_A: float = 0.15
-    K_NH4_A: float = 1.0
-    K_O2_A: float = 0.5
-    K_ALK_A: float = 0.5
-    Y_H: float = 0.63
-    Y_STO: float = 0.85
-    Y_A: float = 0.24
-    f_XI: float = 0.1
-    i_NBM: float = 0.07
-    i_NXI: float = 0.02
-    k_h: float = 3.0
-    K_X: float = 1.0
-    eta_NO3: float = 0.6
+    """ASM3 kinetic and stoichiometric parameters (defaults from config/asm3_parameters.toml)"""
+    mu_H: float = _DEFAULTS["mu_H"]
+    q_fe: float = _DEFAULTS["q_fe"]
+    b_H: float = _DEFAULTS["b_H"]
+    K_O2: float = _DEFAULTS["K_O2"]
+    K_NO3: float = _DEFAULTS["K_NO3"]
+    K_S: float = _DEFAULTS["K_S"]
+    K_STO: float = _DEFAULTS["K_STO"]
+    K_ALK: float = _DEFAULTS["K_ALK"]
+    K_NH4_H: float = _DEFAULTS["K_NH4_H"]
+    mu_A: float = _DEFAULTS["mu_A"]
+    b_A: float = _DEFAULTS["b_A"]
+    K_NH4_A: float = _DEFAULTS["K_NH4_A"]
+    K_O2_A: float = _DEFAULTS["K_O2_A"]
+    K_ALK_A: float = _DEFAULTS["K_ALK_A"]
+    Y_H: float = _DEFAULTS["Y_H"]
+    Y_STO: float = _DEFAULTS["Y_STO"]
+    Y_A: float = _DEFAULTS["Y_A"]
+    f_XI: float = _DEFAULTS["f_XI"]
+    i_NBM: float = _DEFAULTS["i_NBM"]
+    i_NXI: float = _DEFAULTS["i_NXI"]
+    k_h: float = _DEFAULTS["k_h"]
+    K_X: float = _DEFAULTS["K_X"]
+    eta_NO3: float = _DEFAULTS["eta_NO3"]
+
+    @classmethod
+    def from_file(cls, path):
+        """Build parameters from another TOML file with an [asm3] table."""
+        values = load_parameter_values(path)
+        unknown = set(values) - {f.name for f in fields(cls)}
+        if unknown:
+            raise ValueError(f"unknown ASM3 parameters in {path}: {sorted(unknown)}")
+        return cls(**values)
 
 
 @dataclass

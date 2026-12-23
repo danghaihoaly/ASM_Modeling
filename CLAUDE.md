@@ -24,7 +24,8 @@ Run from the repo root.
 
 ## Files
 
-- `advanced-wwtp-simulator.py`: `ASM3Parameters` (kinetic and stoichiometric constants), `ReactorZone`, `MultiReactorWWTP` (rates, derivatives, simulate, effluent metrics), `InteractiveSimulator` (menu, presets, plots, CSV/JSON export into the current folder).
+- `config/asm3_parameters.toml`: ASM3 kinetic and stoichiometric constants (20 °C). `ASM3Parameters()` reads its defaults from here; `ASM3Parameters.from_file(path)` reads another file.
+- `advanced-wwtp-simulator.py`: `ASM3Parameters`, `ReactorZone`, `MultiReactorWWTP` (rates, derivatives, simulate, effluent metrics), `InteractiveSimulator` (menu, presets, plots, CSV/JSON export into the current folder).
 - `asm_scenarios.py`: the three standard scenarios used by tests. Builds plants with the model's own classes; changes nothing in the model.
 - `tests/test_characterization.py`, `tests/golden/*.json`: pinned outputs.
 
